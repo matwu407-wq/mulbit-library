@@ -962,6 +962,89 @@
       color: var(--accent);
     }
 
+    .card-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .read-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .read-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .book-card.is-read {
+      opacity: 0.76;
+    }
+
+    .read-chip {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #e5ebe8;
+      color: #2b4c3e;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .rec-intro-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rec-intro-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .read-banner {
+      background: linear-gradient(135deg, #f3f6f4 0%, #ebe7df 100%);
+      border: 1px solid #d5dbd6;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill.read-active.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
     .book-title {
       font-size: 1rem;
       font-weight: 700;
@@ -1619,22 +1702,52 @@
       <button type="button" id="mainTabRec" class="main-tab-btn" aria-pressed="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         나를 위한 추천
-        <span class="tab-badge" id="tabRecBadge">29권</span>
+        <span class="tab-badge" id="tabRecBadge">25권</span>
+      </button>
+      <button type="button" id="mainTabRead" class="main-tab-btn" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        읽은 책
+        <span class="tab-badge" id="tabReadBadge">0권</span>
       </button>
     </nav>
 
     <!-- Recommendations View -->
     <div id="recView" class="view-section hidden" aria-live="polite">
       <section class="rec-intro-card">
-        <div>
-          <h2 class="rec-intro-title">나를 위한 물빛서원 추천 도서</h2>
-          <p class="rec-intro-desc">
-            관심 주제(러닝·마라톤, 블로그·글쓰기, AI·생산성, 절세·생활경제, 살림·생활꿀팁, 추리·미스터리)에 맞춰 <strong>물빛서원 2026년 11월 실제 장서(65,190건)</strong>에서 소장 확인된 도서만 엄선했습니다. 모든 카드는 실시간 대출 확인·도서명 자동 복사·찜하기를 그대로 지원합니다.
-          </p>
+        <div class="rec-intro-top">
+          <div style="flex:1; min-width:220px;">
+            <h2 class="rec-intro-title">나를 위한 물빛서원 추천 도서</h2>
+            <p class="rec-intro-desc">
+              관심 주제(추리·미스터리, 러닝·마라톤, AI·생산성, 절세·생활경제, 살림·생활꿀팁)에 맞춰 <strong>물빛서원 2026년 11월 실제 장서(65,190건)</strong>에서 엄선했습니다. <strong>읽음</strong>으로 표시된 책과 제외 도서는 자동으로 숨겨집니다.
+            </p>
+          </div>
+          <div class="rec-intro-actions">
+            <button type="button" id="refreshRecBtn" class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              추천 새로고침
+            </button>
+          </div>
         </div>
         <div id="recTopicPills" class="kdc-pills" aria-label="추천 주제 필터"></div>
       </section>
       <section id="recGrid" class="book-grid"></section>
+    </div>
+
+    <!-- Read Books View -->
+    <div id="readView" class="view-section hidden" aria-live="polite">
+      <section class="read-banner">
+        <div style="flex:1; min-width:220px;">
+          <h2 class="rec-intro-title">읽은 책 · 추천 제외 목록</h2>
+          <p class="rec-intro-desc">
+            여기에 있는 책은 <strong>나를 위한 추천</strong>과 <strong>추천 새로고침</strong>에서 자동으로 제외됩니다. 이미 읽은 책이나 기본 제외 도서를 확인하고, 필요하면 언제든 해제할 수 있습니다.
+          </p>
+        </div>
+        <div class="rec-intro-actions">
+          <button type="button" id="restoreDefaultReadBtn" class="btn btn-outline btn-sm">기본 제외 복원</button>
+          <button type="button" id="clearReadBtn" class="btn btn-danger-outline btn-sm">전체 해제</button>
+        </div>
+      </section>
+      <section id="readGrid" class="book-grid"></section>
     </div>
 
     <!-- Full Search View -->
@@ -1742,6 +1855,11 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             읽고 싶은 책만
           </button>
+
+          <button type="button" id="onlyReadToggle" class="toggle-pill read-active" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            읽은 책만
+          </button>
         </div>
 
         <div class="filter-group">
@@ -1813,6 +1931,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           실시간 대출 확인
         </a>
+        <button type="button" id="detailReadBtn" class="btn btn-outline">읽음 표시</button>
         <button type="button" id="detailFavBtn" class="btn btn-accent">읽고 싶은 책에 담기</button>
         <button type="button" class="btn btn-outline" data-close="detailModal">닫기</button>
       </div>
@@ -2009,19 +2128,87 @@
       // --- Verified Personalized Recommendations (from real 2026-11 CSV) ---
       const REC_TOPICS = [
         { key: 'ALL', label: '전체 추천' },
+        { key: 'mystery', label: '추리·미스터리' },
         { key: 'running', label: '러닝·마라톤' },
-        { key: 'writing', label: '블로그·글쓰기' },
         { key: 'ai', label: 'AI·생산성' },
         { key: 'finance', label: '절세·생활경제' },
-        { key: 'living', label: '살림·생활꿀팁' },
-        { key: 'mystery', label: '추리·미스터리' }
+        { key: 'living', label: '살림·생활꿀팁' }
       ];
       const REC_TOPIC_LABEL = {};
       REC_TOPICS.forEach((t) => { REC_TOPIC_LABEL[t.key] = t.label; });
-      const REC_DATA = [{"topic":"running","isbn":"9791192999753","reason":"부상을 줄이며 기록을 끌어올리는 저강도 80%·고강도 20% 러닝 훈련 원칙을 다룬 2025년 화제작","title":"80대20 러닝 훈련법:더 천천히 달리면 더 빠르게 달릴 수 있다","author":"맷 피츠제럴드 지음;최보배 옮김","publisher":"빌리버튼","year":"2025","kdcRaw":"694.3","regDate":"2025-05-21","loans":10,"vol":""},{"topic":"running","isbn":"9791167600981","reason":"페이스 조절, 호흡, 부상 예방 등 달리기 핵심을 과학적 근거로 쉽게 풀어낸 최신 실전서","title":"달리기는 과학이다","author":"채찍단 지음","publisher":"Booksgo(북스고)","year":"2025","kdcRaw":"694.3","regDate":"2025-05-21","loans":10,"vol":""},{"topic":"running","isbn":"9791164843763","reason":"자세·준비운동·장비·훈련 계획까지 달리기의 전반을 체계적으로 정리한 인기 가이드","title":"달리기의 모든 것","author":"남혁우 지음","publisher":"매경출판","year":"2022","kdcRaw":"517.32","regDate":"2024-12-22","loans":16,"vol":""},{"topic":"running","isbn":"9791192143750","reason":"초보 러너가 겪기 쉬운 통증과 훈련 고민을 상황별 처방으로 해결해 주는 실용서","title":"달리기 처방전","author":"이슬기 지음","publisher":"현익출판","year":"2023","kdcRaw":"517.32","regDate":"2024-12-22","loans":14,"vol":""},{"topic":"writing","isbn":"9791192445342","reason":"키워드 전략·검색 유입부터 블로그 수익화 구조까지 담은 물빛서원 최다 대출 블로그 실전서","title":"나는 블로그로 월급보다 많이 번다","author":"정태영 지음","publisher":"사이다경제","year":"2023","kdcRaw":"325.555","regDate":"2024-12-22","loans":32,"vol":""},{"topic":"writing","isbn":"9788969525642","reason":"현직 블로거들이 알려주는 주제 선정, 상위 노출, 협찬·수익화 노하우 모음","title":"나는 네이버 블로그로 억대 연봉 번다","author":"MJ의후다닥레시피,마더꽉,세수하면이병헌 [공] 지음","publisher":"경향BP(경향비피)","year":"2023","kdcRaw":"325.555","regDate":"2024-12-22","loans":30,"vol":""},{"topic":"writing","isbn":"9791172100100","reason":"꾸준한 기록과 글쓰기를 개인 브랜딩과 삶의 무기로 연결하는 2024년 인기 에세이·가이드","title":"블로그 글쓰기는 어떻게 삶의 무기가 되는가","author":"리블로그팀 지음","publisher":"동양북스","year":"2024","kdcRaw":"818","regDate":"2025-01-21","loans":17,"vol":""},{"topic":"writing","isbn":"9791192987903","reason":"블로그·SNS 썸네일과 카드뉴스의 시각 완성도를 빠르게 높이는 캔바 실전 활용서","title":"콘텐츠 디자인","author":"김민아(캔바 아몬드) 지음","publisher":"Jpub(제이펍)","year":"2024","kdcRaw":"005.565","regDate":"2024-12-22","loans":19,"vol":""},{"topic":"ai","isbn":"9788931559842","reason":"물빛서원에서 가장 많이 대출된 성인 대상 챗GPT·AI 실전 활용 입문서","title":"챗GPT & AI 활용법","author":"앤미디어 지음","publisher":"BM성안당","year":"2023","kdcRaw":"004.73","regDate":"2024-12-22","loans":27,"vol":""},{"topic":"ai","isbn":"9788931468571","reason":"원하는 결과를 정확히 이끌어내는 생성형 AI 프롬프트 질문 설계 원칙 집중 안내","title":"챗GPT 질문의 기술:당신의 미래를 바꿀 생성 AI 프롬프트 인사이트","author":"이선종 저","publisher":"Youngjin.com(영진닷컴)","year":"2023","kdcRaw":"004.73","regDate":"2024-12-22","loans":25,"vol":""},{"topic":"ai","isbn":"9791163035459","reason":"문서 작성·요약·업무 자동화 예제를 하루 만에 따라 하며 익히는 최신 AI 실용서","title":"(된다!) 하루 만에 끝내는 챗GPT 활용법","author":"프롬프트 크리에이터 지음","publisher":"이지스퍼블리싱","year":"2024","kdcRaw":"004.73","regDate":"2024-12-22","loans":21,"vol":""},{"topic":"ai","isbn":"9791157689927","reason":"글감, 러닝 기록, 가계·할 일을 한곳에 체계화하는 노션 디지털 생산성 첫걸음","title":"가장 쉬운 독학 노션 첫걸음","author":"원정민 지음","publisher":"동양북스","year":"2023","kdcRaw":"005.58","regDate":"2024-12-22","loans":21,"vol":""},{"topic":"finance","isbn":"9791168342941","reason":"연금저축·IRP·ISA 등 절세 통장으로 현금흐름을 설계하는 2025년 인기 연금 실전서","title":"박곰희 연금 부자 수업:4개의 통장으로 월 300만원 만들기","author":"박곰희 지음","publisher":"인플루엔셜(주)","year":"2025","kdcRaw":"327.8","regDate":"2025-08-14","loans":28,"vol":""},{"topic":"finance","isbn":"9791193584903","reason":"세액공제와 장기 복리 효과를 살려 연금 포트폴리오를 짜는 고대출 전략 가이드","title":"지금 당장 연금 투자를 시작하라","author":"오기찬 지음","publisher":"포르체","year":"2024","kdcRaw":"327.83","regDate":"2025-01-21","loans":29,"vol":""},{"topic":"finance","isbn":"9791164847884","reason":"배당과 절세 계좌를 결합해 세금을 아끼며 은퇴 자산을 준비하는 2025년 최신서","title":"한 권으로 끝내는 절세 배당 은퇴 공식","author":"김제림","publisher":"매경출판","year":"2025","kdcRaw":"327.856","regDate":"2025-08-14","loans":19,"vol":""},{"topic":"finance","isbn":"9791130696317","reason":"연말정산·종합소득세 등 꼭 알아야 할 생활 세금을 핵심만 짚어주는 인기 세무 가이드","title":"세금 quick 가이드","author":"유흥관 지음","publisher":"다산북스","year":"2023","kdcRaw":"329.4","regDate":"2024-12-23","loans":27,"vol":""},{"topic":"living","isbn":"9791140711215","reason":"식비를 아끼면서도 알찬 일주일 식단을 꾸리는 초인기 가성비 집밥 레시피","title":"5만원 5일 집밥","author":"지미테이블(송리나) 지음","publisher":"길벗","year":"2024","kdcRaw":"594.51","regDate":"2025-01-21","loans":31,"vol":""},{"topic":"living","isbn":"9791193653036","reason":"정리·소비·식생활 습관을 다듬어 자연스럽게 생활비를 줄이는 현실 밀착형 살림 노하우","title":"트윙폼의 돈이 들어오는 살림습관","author":"문정임 지음","publisher":"더블:엔","year":"2023","kdcRaw":"595.4","regDate":"2024-12-22","loans":22,"vol":""},{"topic":"living","isbn":"9791192366067","reason":"장보기 부담을 줄이고 손쉽게 따라 할 수 있는 실용 집밥 요리책","title":"(더 쉬운) 가성비 집밥","author":"정혜원 지음","publisher":"레시피팩토리","year":"2022","kdcRaw":"594.51","regDate":"2024-12-22","loans":22,"vol":""},{"topic":"mystery","isbn":"9788972750031","reason":"[일본·후보] 범인이 아닌 ‘왜 죽였는가’를 집요하게 파헤치는 심리전·반전 단권","title":"악의","author":"히가시노 게이고 지음;양윤옥 옮김","publisher":"현대문학","year":"2019","kdcRaw":"833.6","regDate":"2024-12-22","loans":38,"vol":"3"},{"topic":"mystery","isbn":"9788990982575","reason":"[일본·후보] 폐쇄된 산장의 밀실 텐션과 강렬한 대반전이 돋보이는 단권","title":"가면산장 살인사건","author":"히가시노 게이고 지음;김난주 옮김","publisher":"재인","year":"2014","kdcRaw":"833.6","regDate":"2024-12-22","loans":37,"vol":"1"},{"topic":"mystery","isbn":"9791197708572","reason":"[일본·후보] 기묘한 평면도에서 단서를 푸는 모큐멘터리(기담+퍼즐) 화제작","title":"이상한 집","author":"우케쓰 지음;김은모 옮김","publisher":"디앤씨미디어","year":"2022","kdcRaw":"833.6","regDate":"2024-12-22","loans":19,"vol":""},{"topic":"mystery","isbn":"9791170610182","reason":"[일본·후보] 그림 속 숨은 비밀을 연결해 해답을 찾는 빠른 호흡의 퍼즐 미스터리","title":"이상한 그림","author":"우케쓰 지음;김은모 옮김","publisher":"교보문고","year":"2023","kdcRaw":"833.6","regDate":"2024-12-22","loans":19,"vol":""},{"topic":"mystery","isbn":"9788992036962","reason":"[일본·후보] 서늘한 독백과 숨 막히는 심리전·반전으로 몰입도가 높은 단권","title":"고백","author":"미나토 가나에 글;김선영 옮김","publisher":"비채","year":"2018","kdcRaw":"833.6","regDate":"2024-12-22","loans":27,"vol":""},{"topic":"mystery","isbn":"9791167370280","reason":"[한국·후보] 고어함보다 집착과 뒤틀린 심리·비밀의 텐션이 강렬한 한국 스릴러","title":"완전한 행복","author":"정유정 지음","publisher":"은행나무","year":"2021","kdcRaw":"813.7","regDate":"2024-12-22","loans":34,"vol":""},{"topic":"mystery","isbn":"9791191043525","reason":"[영미·후보] 완벽해 보이는 부부의 비밀과 폐쇄적 심리 압박이 숨 막히는 단권","title":"비하인드 도어","author":"B. A. 패리스 지음;이수영 옮김","publisher":"바이포엠","year":"2021","kdcRaw":"843.6","regDate":"2024-12-22","loans":23,"vol":""},{"topic":"mystery","isbn":"9788960177758","reason":"[서양·추가] 고립된 섬의 완벽한 밀실 트릭과 반전을 담은 추리문학 고전 단권","title":"그리고 아무도 없었다","author":"애거서 크리스티 지음;김남주 옮김","publisher":"황금가지","year":"2013","kdcRaw":"843.5","regDate":"2024-12-22","loans":33,"vol":"1"},{"topic":"mystery","isbn":"9791192483191","reason":"[일본·추가] 눈보라 산장에서 벌어지는 정교한 설정과 반전이 짜릿한 속도감 단권","title":"눈에 갇힌 외딴 산장에서","author":"히가시노 게이고 지음;김난주 옮김","publisher":"재인","year":"2023","kdcRaw":"833.6","regDate":"2024-12-22","loans":31,"vol":"3"},{"topic":"mystery","isbn":"9791157403394","reason":"[한국·추가] 잔인한 묘사 없이 경쾌하고 빠른 전개로 읽히는 한국 추리소설","title":"살인자의 쇼핑목록","author":"강지영 지음","publisher":"네오북스","year":"2022","kdcRaw":"813.7082","regDate":"2024-12-22","loans":28,"vol":"2"}];
+      const REC_DATA = [{"topic":"running","isbn":"9791192999753","reason":"부상을 줄이며 기록을 끌어올리는 저강도 80%·고강도 20% 러닝 훈련 원칙을 다룬 2025년 화제작","title":"80대20 러닝 훈련법:더 천천히 달리면 더 빠르게 달릴 수 있다","author":"맷 피츠제럴드 지음;최보배 옮김","publisher":"빌리버튼","year":"2025","kdcRaw":"694.3","regDate":"2025-05-21","loans":10,"vol":""},{"topic":"running","isbn":"9791167600981","reason":"페이스 조절, 호흡, 부상 예방 등 달리기 핵심을 과학적 근거로 쉽게 풀어낸 최신 실전서","title":"달리기는 과학이다","author":"채찍단 지음","publisher":"Booksgo(북스고)","year":"2025","kdcRaw":"694.3","regDate":"2025-05-21","loans":10,"vol":""},{"topic":"running","isbn":"9791164843763","reason":"자세·준비운동·장비·훈련 계획까지 달리기의 전반을 체계적으로 정리한 인기 가이드","title":"달리기의 모든 것","author":"남혁우 지음","publisher":"매경출판","year":"2022","kdcRaw":"517.32","regDate":"2024-12-22","loans":16,"vol":""},{"topic":"running","isbn":"9791192143750","reason":"초보 러너가 겪기 쉬운 통증과 훈련 고민을 상황별 처방으로 해결해 주는 실용서","title":"달리기 처방전","author":"이슬기 지음","publisher":"현익출판","year":"2023","kdcRaw":"517.32","regDate":"2024-12-22","loans":14,"vol":""},{"topic":"ai","isbn":"9788931559842","reason":"물빛서원에서 가장 많이 대출된 성인 대상 챗GPT·AI 실전 활용 입문서","title":"챗GPT & AI 활용법","author":"앤미디어 지음","publisher":"BM성안당","year":"2023","kdcRaw":"004.73","regDate":"2024-12-22","loans":27,"vol":""},{"topic":"ai","isbn":"9788931468571","reason":"원하는 결과를 정확히 이끌어내는 생성형 AI 프롬프트 질문 설계 원칙 집중 안내","title":"챗GPT 질문의 기술:당신의 미래를 바꿀 생성 AI 프롬프트 인사이트","author":"이선종 저","publisher":"Youngjin.com(영진닷컴)","year":"2023","kdcRaw":"004.73","regDate":"2024-12-22","loans":25,"vol":""},{"topic":"ai","isbn":"9791163035459","reason":"문서 작성·요약·업무 자동화 예제를 하루 만에 따라 하며 익히는 최신 AI 실용서","title":"(된다!) 하루 만에 끝내는 챗GPT 활용법","author":"프롬프트 크리에이터 지음","publisher":"이지스퍼블리싱","year":"2024","kdcRaw":"004.73","regDate":"2024-12-22","loans":21,"vol":""},{"topic":"ai","isbn":"9791157689927","reason":"글감, 러닝 기록, 가계·할 일을 한곳에 체계화하는 노션 디지털 생산성 첫걸음","title":"가장 쉬운 독학 노션 첫걸음","author":"원정민 지음","publisher":"동양북스","year":"2023","kdcRaw":"005.58","regDate":"2024-12-22","loans":21,"vol":""},{"topic":"finance","isbn":"9791168342941","reason":"연금저축·IRP·ISA 등 절세 통장으로 현금흐름을 설계하는 2025년 인기 연금 실전서","title":"박곰희 연금 부자 수업:4개의 통장으로 월 300만원 만들기","author":"박곰희 지음","publisher":"인플루엔셜(주)","year":"2025","kdcRaw":"327.8","regDate":"2025-08-14","loans":28,"vol":""},{"topic":"finance","isbn":"9791193584903","reason":"세액공제와 장기 복리 효과를 살려 연금 포트폴리오를 짜는 고대출 전략 가이드","title":"지금 당장 연금 투자를 시작하라","author":"오기찬 지음","publisher":"포르체","year":"2024","kdcRaw":"327.83","regDate":"2025-01-21","loans":29,"vol":""},{"topic":"finance","isbn":"9791164847884","reason":"배당과 절세 계좌를 결합해 세금을 아끼며 은퇴 자산을 준비하는 2025년 최신서","title":"한 권으로 끝내는 절세 배당 은퇴 공식","author":"김제림","publisher":"매경출판","year":"2025","kdcRaw":"327.856","regDate":"2025-08-14","loans":19,"vol":""},{"topic":"finance","isbn":"9791130696317","reason":"연말정산·종합소득세 등 꼭 알아야 할 생활 세금을 핵심만 짚어주는 인기 세무 가이드","title":"세금 quick 가이드","author":"유흥관 지음","publisher":"다산북스","year":"2023","kdcRaw":"329.4","regDate":"2024-12-23","loans":27,"vol":""},{"topic":"living","isbn":"9791140711215","reason":"식비를 아끼면서도 알찬 일주일 식단을 꾸리는 초인기 가성비 집밥 레시피","title":"5만원 5일 집밥","author":"지미테이블(송리나) 지음","publisher":"길벗","year":"2024","kdcRaw":"594.51","regDate":"2025-01-21","loans":31,"vol":""},{"topic":"living","isbn":"9791193653036","reason":"정리·소비·식생활 습관을 다듬어 자연스럽게 생활비를 줄이는 현실 밀착형 살림 노하우","title":"트윙폼의 돈이 들어오는 살림습관","author":"문정임 지음","publisher":"더블:엔","year":"2023","kdcRaw":"595.4","regDate":"2024-12-22","loans":22,"vol":""},{"topic":"living","isbn":"9791192366067","reason":"장보기 부담을 줄이고 손쉽게 따라 할 수 있는 실용 집밥 요리책","title":"(더 쉬운) 가성비 집밥","author":"정혜원 지음","publisher":"레시피팩토리","year":"2022","kdcRaw":"594.51","regDate":"2024-12-22","loans":22,"vol":""},{"topic":"mystery","isbn":"9788972750031","reason":"[일본·후보] 범인이 아닌 ‘왜 죽였는가’를 집요하게 파헤치는 심리전·반전 단권","title":"악의","author":"히가시노 게이고 지음;양윤옥 옮김","publisher":"현대문학","year":"2019","kdcRaw":"833.6","regDate":"2024-12-22","loans":38,"vol":"3"},{"topic":"mystery","isbn":"9788990982575","reason":"[일본·후보] 폐쇄된 산장의 밀실 텐션과 강렬한 대반전이 돋보이는 단권","title":"가면산장 살인사건","author":"히가시노 게이고 지음;김난주 옮김","publisher":"재인","year":"2014","kdcRaw":"833.6","regDate":"2024-12-22","loans":37,"vol":"1"},{"topic":"mystery","isbn":"9791197708572","reason":"[일본·후보] 기묘한 평면도에서 단서를 푸는 모큐멘터리(기담+퍼즐) 화제작","title":"이상한 집","author":"우케쓰 지음;김은모 옮김","publisher":"디앤씨미디어","year":"2022","kdcRaw":"833.6","regDate":"2024-12-22","loans":19,"vol":""},{"topic":"mystery","isbn":"9791170610182","reason":"[일본·후보] 그림 속 숨은 비밀을 연결해 해답을 찾는 빠른 호흡의 퍼즐 미스터리","title":"이상한 그림","author":"우케쓰 지음;김은모 옮김","publisher":"교보문고","year":"2023","kdcRaw":"833.6","regDate":"2024-12-22","loans":19,"vol":""},{"topic":"mystery","isbn":"9788992036962","reason":"[일본·후보] 서늘한 독백과 숨 막히는 심리전·반전으로 몰입도가 높은 단권","title":"고백","author":"미나토 가나에 글;김선영 옮김","publisher":"비채","year":"2018","kdcRaw":"833.6","regDate":"2024-12-22","loans":27,"vol":""},{"topic":"mystery","isbn":"9791167370280","reason":"[한국·후보] 고어함보다 집착과 뒤틀린 심리·비밀의 텐션이 강렬한 한국 스릴러","title":"완전한 행복","author":"정유정 지음","publisher":"은행나무","year":"2021","kdcRaw":"813.7","regDate":"2024-12-22","loans":34,"vol":""},{"topic":"mystery","isbn":"9791191043525","reason":"[영미·후보] 완벽해 보이는 부부의 비밀과 폐쇄적 심리 압박이 숨 막히는 단권","title":"비하인드 도어","author":"B. A. 패리스 지음;이수영 옮김","publisher":"바이포엠","year":"2021","kdcRaw":"843.6","regDate":"2024-12-22","loans":23,"vol":""},{"topic":"mystery","isbn":"9788960177758","reason":"[서양·추가] 고립된 섬의 완벽한 밀실 트릭과 반전을 담은 추리문학 고전 단권","title":"그리고 아무도 없었다","author":"애거서 크리스티 지음;김남주 옮김","publisher":"황금가지","year":"2013","kdcRaw":"843.5","regDate":"2024-12-22","loans":33,"vol":"1"},{"topic":"mystery","isbn":"9791192483191","reason":"[일본·추가] 눈보라 산장에서 벌어지는 정교한 설정과 반전이 짜릿한 속도감 단권","title":"눈에 갇힌 외딴 산장에서","author":"히가시노 게이고 지음;김난주 옮김","publisher":"재인","year":"2023","kdcRaw":"833.6","regDate":"2024-12-22","loans":31,"vol":"3"},{"topic":"mystery","isbn":"9791157403394","reason":"[한국·추가] 잔인한 묘사 없이 경쾌하고 빠른 전개로 읽히는 한국 추리소설","title":"살인자의 쇼핑목록","author":"강지영 지음","publisher":"네오북스","year":"2022","kdcRaw":"813.7082","regDate":"2024-12-22","loans":28,"vol":"2"}];
 
       // --- Storage Keys ---
       const FAV_STORAGE_KEY = 'mulbit_library_favorites_v1';
+      const READ_STORAGE_KEY = 'mulbit_library_read_v1';
+      const READ_SEEDED_KEY = 'mulbit_library_read_seeded_v1';
+
+      // --- Default Excluded (Already Read / Disliked / Borrowed) ---
+      const DEFAULT_READ_BOOKS = [
+        { title: '용의자 X의 헌신', author: '히가시노 게이고', match: ['용의자x의헌신'] },
+        { title: '베리티', author: '콜린 후버', match: ['베리티'] },
+        { title: '여덟 건의 완벽한 살인', author: '피터 스완슨', match: ['여덟건의완벽한살인'] },
+        { title: '긴키 지방의 어느 장소에 대하여', author: '세스지', match: ['긴키지방의어느장소에대하여'] },
+        { title: '유괴의 날', author: '정해연', match: ['유괴의날'] },
+        { title: '하우스메이드', author: '프리다 맥파든', match: ['하우스메이드'] },
+        { title: '죽여 마땅한 사람들', author: '피터 스완슨', match: ['죽여마땅한사람들'] },
+        { title: '살려 마땅한 사람들', author: '피터 스완슨', match: ['살려마땅한사람들'] },
+        { title: '고독한 용의자', author: '정해연', match: ['고독한용의자'] },
+        { title: '나를 찾아줘', author: '길리언 플린', match: ['나를찾아줘'] },
+        { title: '벚꽃 지는 계절에 그대를 그리워하네', author: '우타노 쇼고', match: ['벚꽃지는계절에그대를그리워하네'] },
+        { title: '화차', author: '미야베 미유키', match: ['화차'] },
+        { title: '홍학의 자리', author: '정해연', match: ['홍학의자리'] },
+        { title: '모방범', author: '미야베 미유키', match: ['모방범'] },
+        { title: '안젤리크', author: '정해연', match: ['안젤리크'] },
+        { title: '우먼 인 캐빈 10', author: '루스 웨어', match: ['우먼인캐빈10'] },
+        { title: '걸 온 더 트레인', author: '폴라 호킨스', match: ['걸온더트레인'] },
+        { title: '종이달', author: '가쿠타 미쓰요', match: ['종이달'] }
+      ];
+
+      // --- Permanent Recommendation Exclusion (Dislike / Gore) ---
+      const DISLIKE_EXCLUDE_TITLES = [
+        '종의기원',
+        '봉제인형살인사건'
+      ];
+
+      const REC_REFRESH_RULES = {
+        running: {
+          kw: ['러닝', '마라톤', '달리기', '조깅', '하프마라톤', '풀코스'],
+          kdcOnly: ['500', '600', '100', '400'],
+          extraExclude: ['동화', '학습', '만화', '백화점 달리기', '울트라러닝'],
+          count: 5
+        },
+        ai: {
+          kw: ['챗gpt', 'chatgpt', '생성형', '생성 ai', '프롬프트', '노션', '제미나이', '클로드', '코파일럿', 'copilot', 'ai 활용', 'ai로 ', '생산성', '업무 자동화', '인공지능'],
+          kdcOnly: ['000', '300', '500', '100'],
+          extraExclude: ['동화', 'sf'],
+          count: 5
+        },
+        finance: {
+          kw: ['절세', '세금', '연금', '배당', '재테크', '은퇴', 'etf', 'isa', 'irp', '부동산', '청약', '생활경제', '통장', '가계부', '부자 수업', '자산관리', '월급쟁이'],
+          kdcOnly: ['300', '000'],
+          extraExclude: ['블로그', '유튜브', '인스타', '스마트스토어'],
+          count: 5
+        },
+        living: {
+          kw: ['살림', '집밥', '레시피', '반찬', '청소', '정리', '수납', '가성비', '미니멀', '식비', '생활꿀팁', '세탁', '주방', '밑반찬', '도시락', '냉파'],
+          kdcOnly: ['500', '300', '100'],
+          extraExclude: ['블로그', '총각네 반찬 가게'],
+          count: 5
+        },
+        mystery: {
+          kw: ['살인', '추리', '미스터리', '밀실', '범인', '용의자', '트릭', '히가시노', '애거서', '크리스티', '우케쓰', '미나토', '스릴러', '실종', '자백', '탐정'],
+          kdcOnly: ['800'],
+          extraExclude: ['과학 수사', '수학', '세계사', '고양이 탐정', '명탐정 코난', '코난', '셜록 홈즈가 사랑한', '나미야 잡화점'],
+          count: 10
+        }
+      };
+
+      const ADULT_EXCLUDE_KW = [
+        '그림', '만화', '코믹', '동화', '어린이', '초등', '아동', '살아남기',
+        '엉덩이 탐정', '요리왕', '교실', '아이들', '퀴즈', '오마이갓', '학교',
+        '선생님', '그림책', '유아', '청소년', 'why?'
+      ];
 
       // --- App State ---
       const state = {
@@ -2035,14 +2222,17 @@
         yearMin: '',
         yearMax: '',
         onlyFavs: false,
+        onlyRead: false,
         sort: 'loans_desc',
         view: 'card',
         page: 1,
         pageSize: 24,
         favorites: {}, // { id: bookSnapshot }
+        readBooks: {}, // { id: bookSnapshot }
         activeDetailId: null,
         activeMainTab: 'search',
-        recTopic: 'ALL'
+        recTopic: 'ALL',
+        currentRecs: []
       };
 
       // --- DOM Cache ---
@@ -2064,6 +2254,7 @@
         yearMin: document.getElementById('yearMin'),
         yearMax: document.getElementById('yearMax'),
         onlyFavsToggle: document.getElementById('onlyFavsToggle'),
+        onlyReadToggle: document.getElementById('onlyReadToggle'),
         sortSelect: document.getElementById('sortSelect'),
         pageSizeSelect: document.getElementById('pageSizeSelect'),
         viewCardBtn: document.getElementById('viewCardBtn'),
@@ -2078,6 +2269,7 @@
         detailModal: document.getElementById('detailModal'),
         detailModalTitle: document.getElementById('detailModalTitle'),
         detailModalBody: document.getElementById('detailModalBody'),
+        detailReadBtn: document.getElementById('detailReadBtn'),
         detailFavBtn: document.getElementById('detailFavBtn'),
         favModal: document.getElementById('favModal'),
         favModalBody: document.getElementById('favModalBody'),
@@ -2093,12 +2285,19 @@
         guideModal: document.getElementById('guideModal'),
         mainTabSearch: document.getElementById('mainTabSearch'),
         mainTabRec: document.getElementById('mainTabRec'),
+        mainTabRead: document.getElementById('mainTabRead'),
         tabSearchBadge: document.getElementById('tabSearchBadge'),
         tabRecBadge: document.getElementById('tabRecBadge'),
+        tabReadBadge: document.getElementById('tabReadBadge'),
         searchView: document.getElementById('searchView'),
         recView: document.getElementById('recView'),
+        readView: document.getElementById('readView'),
         recTopicPills: document.getElementById('recTopicPills'),
         recGrid: document.getElementById('recGrid'),
+        readGrid: document.getElementById('readGrid'),
+        refreshRecBtn: document.getElementById('refreshRecBtn'),
+        restoreDefaultReadBtn: document.getElementById('restoreDefaultReadBtn'),
+        clearReadBtn: document.getElementById('clearReadBtn'),
         toastContainer: document.getElementById('toastContainer')
       };
 
@@ -2288,6 +2487,203 @@
         const count = Object.keys(state.favorites).length;
         el.headerFavCount.textContent = count.toLocaleString('ko-KR');
         el.kpiFavs.textContent = count.toLocaleString('ko-KR') + '권';
+      }
+
+      // --- Read Books Persistence & Helpers ---
+      function normalizeTitleKey(str) {
+        return String(str || '').replace(/[\s.,:!?'"()\[\]·]/g, '').toLowerCase();
+      }
+
+      function snapshotBook(book, extra) {
+        const snap = {
+          id: book.id,
+          title: book.title,
+          rawTitle: book.rawTitle || book.title,
+          author: book.author || '',
+          publisher: book.publisher || '',
+          year: book.year || '',
+          yearNum: book.yearNum || 0,
+          isbn: book.isbn || '',
+          kdcRaw: book.kdcRaw || '',
+          kdc: book.kdc || '미분류',
+          regDate: book.regDate || '',
+          callNo: book.callNo || '',
+          loans: book.loans || 0,
+          vol: book.vol || '',
+          isSample: Boolean(book.isSample)
+        };
+        if (extra && typeof extra === 'object') Object.assign(snap, extra);
+        return snap;
+      }
+
+      function loadReadBooks() {
+        try {
+          const raw = localStorage.getItem(READ_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.readBooks = parsed;
+            }
+          }
+        } catch (err) {
+          state.readBooks = {};
+        }
+      }
+
+      function saveReadBooks() {
+        try {
+          localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(state.readBooks));
+        } catch (err) {
+          // ignore storage quota errors gracefully
+        }
+      }
+
+      function seedDefaultReadBooks(force) {
+        let alreadySeeded = false;
+        try {
+          alreadySeeded = localStorage.getItem(READ_SEEDED_KEY) === '1';
+        } catch (err) {
+          alreadySeeded = false;
+        }
+        if (alreadySeeded && !force) return;
+
+        let added = 0;
+        const catalogByKey = new Map();
+        for (let i = 0; i < state.books.length; i++) {
+          const b = state.books[i];
+          const key = normalizeTitleKey(b.rawTitle || b.title);
+          if (!catalogByKey.has(key)) catalogByKey.set(key, []);
+          catalogByKey.get(key).push(b);
+        }
+
+        DEFAULT_READ_BOOKS.forEach((entry) => {
+          let matched = [];
+          entry.match.forEach((mk) => {
+            if (catalogByKey.has(mk)) {
+              matched = matched.concat(catalogByKey.get(mk));
+            } else {
+              // Prefix match for titles with subtitles like "긴키 지방의 어느 장소에 대하여:..."
+              catalogByKey.forEach((books, k) => {
+                if (mk.length >= 6 && k.startsWith(mk)) {
+                  matched = matched.concat(books);
+                }
+              });
+            }
+          });
+          if (matched.length > 0) {
+            matched.forEach((b) => {
+              if (!state.readBooks[b.id]) {
+                state.readBooks[b.id] = snapshotBook(b, { isDefaultExcluded: true });
+                added++;
+              }
+            });
+          } else {
+            const fallbackId = 'default_read:' + normalizeTitleKey(entry.title);
+            if (!state.readBooks[fallbackId]) {
+              state.readBooks[fallbackId] = {
+                id: fallbackId,
+                title: entry.title,
+                rawTitle: entry.title,
+                author: entry.author,
+                publisher: '',
+                year: '',
+                yearNum: 0,
+                isbn: '',
+                kdcRaw: '800',
+                kdc: '800',
+                regDate: '',
+                callNo: '',
+                loans: 0,
+                vol: '',
+                isSample: false,
+                isDefaultExcluded: true
+              };
+              added++;
+            }
+          }
+        });
+
+        try {
+          localStorage.setItem(READ_SEEDED_KEY, '1');
+        } catch (err) {
+          // ignore
+        }
+        saveReadBooks();
+        updateReadCounts();
+        if (force && added > 0) {
+          showToast(`기본 제외 도서 ${added}건을 읽은 책 목록에 복원했습니다.`, 'success');
+        } else if (force) {
+          showToast('모든 기본 제외 도서가 이미 목록에 있습니다.');
+        }
+      }
+
+      function getReadTitleKeySet() {
+        const set = new Set();
+        Object.values(state.readBooks).forEach((b) => {
+          const k = normalizeTitleKey(b.rawTitle || b.title);
+          if (k) set.add(k);
+        });
+        return set;
+      }
+
+      function isRead(bookId, titleForMatch) {
+        if (state.readBooks[bookId]) return true;
+        if (titleForMatch) {
+          const k = normalizeTitleKey(titleForMatch);
+          if (!k) return false;
+          const items = Object.values(state.readBooks);
+          for (let i = 0; i < items.length; i++) {
+            const rk = normalizeTitleKey(items[i].rawTitle || items[i].title);
+            if (rk && rk === k) return true;
+          }
+        }
+        return false;
+      }
+
+      function isDislikedTitle(rawTitle) {
+        const k = normalizeTitleKey(rawTitle);
+        if (!k) return false;
+        for (let i = 0; i < DISLIKE_EXCLUDE_TITLES.length; i++) {
+          if (k.includes(DISLIKE_EXCLUDE_TITLES[i])) return true;
+        }
+        return false;
+      }
+
+      function toggleRead(book) {
+        if (!book) return;
+        const targetKey = normalizeTitleKey(book.rawTitle || book.title);
+        if (isRead(book.id, book.rawTitle || book.title)) {
+          // Remove exact ID and any duplicate editions matching same normalized title
+          Object.keys(state.readBooks).forEach((rid) => {
+            if (rid === book.id || (targetKey && normalizeTitleKey(state.readBooks[rid].rawTitle || state.readBooks[rid].title) === targetKey)) {
+              delete state.readBooks[rid];
+            }
+          });
+          showToast('읽음 표시를 해제했습니다.');
+        } else {
+          state.readBooks[book.id] = snapshotBook(book);
+          showToast('읽음으로 표시했습니다. 추천 목록에서 제외됩니다.', 'success');
+        }
+        saveReadBooks();
+        updateReadCounts();
+        applyFiltersAndRender(false);
+        renderRecommendations();
+        if (state.activeMainTab === 'read') renderReadView();
+        if (state.activeDetailId === book.id && el.detailModal.classList.contains('open')) {
+          updateDetailReadButton(book);
+        }
+        if (el.favModal.classList.contains('open')) {
+          renderFavModal();
+        }
+      }
+
+      function updateReadCounts() {
+        // Count unique normalized titles for cleaner badge display
+        const uniqueKeys = new Set();
+        Object.values(state.readBooks).forEach((b) => {
+          uniqueKeys.add(normalizeTitleKey(b.rawTitle || b.title) || b.id);
+        });
+        el.tabReadBadge.textContent = uniqueKeys.size.toLocaleString('ko-KR') + '권';
       }
 
       // --- CSV Decoding (UTF-8 with EUC-KR / CP949 Fallback) ---
@@ -2525,6 +2921,7 @@
         for (let i = 0; i < state.books.length; i++) {
           const b = state.books[i];
           if (state.onlyFavs && !state.favorites[b.id]) continue;
+          if (state.onlyRead && !isRead(b.id, b.rawTitle || b.title)) continue;
           if (yMin !== null && (!b.yearNum || b.yearNum < yMin)) continue;
           if (yMax !== null && (!b.yearNum || b.yearNum > yMax)) continue;
           if (qTokens.length > 0) {
@@ -2656,7 +3053,7 @@
         const kdcLabel = state.selectedKdc === 'ALL'
           ? '전체 분류'
           : (KDC_MAP[state.selectedKdc] ? `${state.selectedKdc} ${KDC_MAP[state.selectedKdc].name}` : state.selectedKdc);
-        el.resultsMeta.innerHTML = `<strong>${list.length.toLocaleString('ko-KR')}</strong>권 검색됨 · ${escapeHtml(kdcLabel)}${state.onlyFavs ? ' · 읽고 싶은 책' : ''}`;
+        el.resultsMeta.innerHTML = `<strong>${list.length.toLocaleString('ko-KR')}</strong>권 검색됨 · ${escapeHtml(kdcLabel)}${state.onlyFavs ? ' · 읽고 싶은 책' : ''}${state.onlyRead ? ' · 읽은 책' : ''}`;
 
         if (list.length === 0) {
           el.resultsContainer.innerHTML = `
@@ -2676,18 +3073,22 @@
           const cards = pageItems.map((b) => {
             const cat = KDC_MAP[b.kdc] || KDC_MAP['미분류'];
             const faved = isFav(b.id);
+            const readDone = isRead(b.id, b.rawTitle || b.title);
             return `
-              <article class="book-card" style="--spine-color:${cat.color};" data-book-id="${escapeHtml(b.id)}" tabindex="0" role="button" aria-label="${escapeHtml(b.title)} 상세 보기">
+              <article class="book-card ${readDone ? 'is-read' : ''}" style="--spine-color:${cat.color};" data-book-id="${escapeHtml(b.id)}" tabindex="0" role="button" aria-label="${escapeHtml(b.title)} 상세 보기">
                 <div class="book-card-top">
-                  <div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:4px;">
                     <span class="kdc-badge" style="background:${cat.bg}; color:${cat.color};">
                       ${escapeHtml(b.kdc === '미분류' ? '미분류' : b.kdc + ' ' + cat.name)}
                     </span>
                     ${b.isSample ? '<span class="sample-chip">샘플</span>' : (b.loans > 0 ? `<span class="loan-chip">대출 ${b.loans.toLocaleString('ko-KR')}회</span>` : '')}
                   </div>
-                  <button type="button" class="fav-btn ${faved ? 'active' : ''}" data-fav-id="${escapeHtml(b.id)}" aria-label="${faved ? '읽고 싶은 책 해제' : '읽고 싶은 책 담기'}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="${faved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                  </button>
+                  <div class="card-header-actions">
+                    <button type="button" class="read-btn ${readDone ? 'active' : ''}" data-read-id="${escapeHtml(b.id)}" aria-label="${readDone ? '읽음 해제' : '읽음 표시'}">${readDone ? '✓ 읽음' : '읽음'}</button>
+                    <button type="button" class="fav-btn ${faved ? 'active' : ''}" data-fav-id="${escapeHtml(b.id)}" aria-label="${faved ? '읽고 싶은 책 해제' : '읽고 싶은 책 담기'}">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="${faved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <h3 class="book-title">${escapeHtml(b.title)}</h3>
@@ -2714,8 +3115,9 @@
           const rows = pageItems.map((b) => {
             const cat = KDC_MAP[b.kdc] || KDC_MAP['미분류'];
             const faved = isFav(b.id);
+            const readDone = isRead(b.id, b.rawTitle || b.title);
             return `
-              <tr data-book-id="${escapeHtml(b.id)}">
+              <tr data-book-id="${escapeHtml(b.id)}" style="${readDone ? 'opacity:0.72;' : ''}">
                 <td>
                   <span class="kdc-badge" style="background:${cat.bg}; color:${cat.color};">${escapeHtml(b.kdc === '미분류' ? '미분류' : b.kdc + ' ' + cat.name)}</span>
                 </td>
@@ -2724,10 +3126,13 @@
                 <td>${escapeHtml(b.publisher || '-')}</td>
                 <td class="td-mono">${escapeHtml(b.year || '-')}</td>
                 <td class="td-mono">${(b.loans || 0).toLocaleString('ko-KR')}회</td>
-                <td style="text-align:center;">
-                  <button type="button" class="fav-btn ${faved ? 'active' : ''}" data-fav-id="${escapeHtml(b.id)}" aria-label="${faved ? '읽고 싶은 책 해제' : '읽고 싶은 책 담기'}">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="${faved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                  </button>
+                <td style="text-align:center; white-space:nowrap;">
+                  <div class="card-header-actions" style="justify-content:center;">
+                    <button type="button" class="read-btn ${readDone ? 'active' : ''}" data-read-id="${escapeHtml(b.id)}" aria-label="${readDone ? '읽음 해제' : '읽음 표시'}">${readDone ? '✓ 읽음' : '읽음'}</button>
+                    <button type="button" class="fav-btn ${faved ? 'active' : ''}" data-fav-id="${escapeHtml(b.id)}" aria-label="${faved ? '읽고 싶은 책 해제' : '읽고 싶은 책 담기'}">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="${faved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                  </div>
                 </td>
               </tr>
             `;
@@ -2743,7 +3148,7 @@
                     <th>출판사</th>
                     <th>발행년도</th>
                     <th>대출건수</th>
-                    <th style="text-align:center;">찜</th>
+                    <th style="text-align:center;">읽음 / 찜</th>
                   </tr>
                 </thead>
                 <tbody>${rows}</tbody>
@@ -2798,15 +3203,19 @@
         nb.recReason = item.reason;
         return nb;
       });
+      state.currentRecs = REC_BOOKS.slice();
 
       function findBookById(id) {
         for (let i = 0; i < state.books.length; i++) {
           if (state.books[i].id === id) return state.books[i];
         }
+        for (let i = 0; i < state.currentRecs.length; i++) {
+          if (state.currentRecs[i].id === id) return state.currentRecs[i];
+        }
         for (let i = 0; i < REC_BOOKS.length; i++) {
           if (REC_BOOKS[i].id === id) return REC_BOOKS[i];
         }
-        return state.favorites[id] || null;
+        return state.favorites[id] || state.readBooks[id] || null;
       }
 
       function openBookDetail(bookId) {
@@ -2848,8 +3257,19 @@
           </div>
         `;
         el.detailLoanLink.setAttribute('href', buildMulbitSearchUrl(b));
+        updateDetailReadButton(b);
         updateDetailFavButton(b.id);
         openModal(el.detailModal);
+      }
+
+      function updateDetailReadButton(book) {
+        if (book && isRead(book.id, book.rawTitle || book.title)) {
+          el.detailReadBtn.textContent = '✓ 읽음 해제';
+          el.detailReadBtn.className = 'btn btn-primary';
+        } else {
+          el.detailReadBtn.textContent = '읽음 표시';
+          el.detailReadBtn.className = 'btn btn-outline';
+        }
       }
 
       function updateDetailFavButton(bookId) {
@@ -2878,12 +3298,14 @@
         }
         el.favModalBody.innerHTML = items.map((b) => {
           const cat = KDC_MAP[b.kdc] || KDC_MAP['미분류'];
+          const readDone = isRead(b.id, b.rawTitle || b.title);
           return `
-            <div class="fav-item">
+            <div class="fav-item" style="${readDone ? 'opacity:0.78;' : ''}">
               <div style="min-width:0; flex:1;">
                 <div style="margin-bottom:4px;">
                   <span class="kdc-badge" style="background:${cat.bg}; color:${cat.color}; font-size:0.7rem;">${escapeHtml(b.kdc === '미분류' ? '미분류' : b.kdc + ' ' + cat.name)}</span>
                   ${b.isSample ? '<span class="sample-chip">샘플</span>' : ''}
+                  ${readDone ? '<span class="read-chip">읽음</span>' : ''}
                 </div>
                 <div class="fav-item-title">${escapeHtml(b.title)}</div>
                 <div class="fav-item-meta">
@@ -2891,7 +3313,10 @@
                   ${b.callNo ? ' · ' + escapeHtml(b.callNo) : ''}
                 </div>
               </div>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-remove-fav="${escapeHtml(b.id)}">삭제</button>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <button type="button" class="read-btn ${readDone ? 'active' : ''}" data-fav-read-id="${escapeHtml(b.id)}">${readDone ? '✓ 읽음' : '읽음'}</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" data-remove-fav="${escapeHtml(b.id)}">삭제</button>
+              </div>
             </div>
           `;
         }).join('');
@@ -2947,14 +3372,17 @@
         state.yearMin = '';
         state.yearMax = '';
         state.onlyFavs = false;
-        state.sort = 'title_asc';
+        state.onlyRead = false;
+        state.sort = 'loans_desc';
         el.searchInput.value = '';
         el.searchClearBtn.classList.remove('visible');
         el.yearMin.value = '';
         el.yearMax.value = '';
-        el.sortSelect.value = 'title_asc';
+        el.sortSelect.value = 'loans_desc';
         el.onlyFavsToggle.classList.remove('active');
         el.onlyFavsToggle.setAttribute('aria-pressed', 'false');
+        el.onlyReadToggle.classList.remove('active');
+        el.onlyReadToggle.setAttribute('aria-pressed', 'false');
         applyFiltersAndRender(true);
       }
 
@@ -3016,20 +3444,6 @@
         return q ? base + '&title=' + encodeURIComponent(q) : base;
       }
 
-      function notifyLoanSearchCopy(book) {
-        if (!book) return;
-        const query = book.rawTitle || book.title || book.isbn || '';
-        if (!query) return;
-        const labelMsg = '물빛서원 소장자료검색을 엽니다. (검색어 "' + query + '" 복사 완료)';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(query)
-            .then(() => showToast(labelMsg, 'success'))
-            .catch(() => fallbackCopy(query, () => showToast(labelMsg, 'success')));
-        } else {
-          fallbackCopy(query, () => showToast(labelMsg, 'success'));
-        }
-      }
-
       document.getElementById('headerUploadBtn').addEventListener('click', () => openUploadModal('file'));
       document.getElementById('bannerUploadBtn').addEventListener('click', () => openUploadModal('file'));
       document.getElementById('replaceCsvBtn').addEventListener('click', () => openUploadModal('file'));
@@ -3042,11 +3456,6 @@
         el.pasteCsvInput.focus();
       });
       document.getElementById('pasteLoadBtn').addEventListener('click', handlePastedCsv);
-      el.detailLoanLink.addEventListener('click', () => {
-        if (state.activeDetailId) {
-          notifyLoanSearchCopy(findBookById(state.activeDetailId));
-        }
-      });
       document.getElementById('guideUploadNowBtn').addEventListener('click', () => {
         closeModal(el.guideModal);
         openUploadModal('file');
@@ -3151,6 +3560,13 @@
         applyFiltersAndRender(true);
       });
 
+      el.onlyReadToggle.addEventListener('click', () => {
+        state.onlyRead = !state.onlyRead;
+        el.onlyReadToggle.classList.toggle('active', state.onlyRead);
+        el.onlyReadToggle.setAttribute('aria-pressed', String(state.onlyRead));
+        applyFiltersAndRender(true);
+      });
+
       el.sortSelect.addEventListener('change', () => {
         state.sort = el.sortSelect.value;
         applyFiltersAndRender(true);
@@ -3198,8 +3614,13 @@
         const loanLink = ev.target.closest('[data-loan-id]');
         if (loanLink) {
           ev.stopPropagation();
-          const book = findBookById(loanLink.getAttribute('data-loan-id'));
-          notifyLoanSearchCopy(book);
+          return;
+        }
+        const readBtn = ev.target.closest('[data-read-id]');
+        if (readBtn) {
+          ev.stopPropagation();
+          const book = findBookById(readBtn.getAttribute('data-read-id'));
+          if (book) toggleRead(book);
           return;
         }
         const favBtn = ev.target.closest('[data-fav-id]');
@@ -3218,7 +3639,7 @@
       el.resultsContainer.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter' || ev.key === ' ') {
           const item = ev.target.closest('article[data-book-id]');
-          if (item && !ev.target.closest('[data-fav-id]')) {
+          if (item && !ev.target.closest('[data-fav-id]') && !ev.target.closest('[data-read-id]') && !ev.target.closest('[data-loan-id]')) {
             ev.preventDefault();
             openBookDetail(item.getAttribute('data-book-id'));
           }
@@ -3261,6 +3682,12 @@
         openModal(el.favModal);
       });
 
+      el.detailReadBtn.addEventListener('click', () => {
+        if (!state.activeDetailId) return;
+        const book = findBookById(state.activeDetailId);
+        if (book) toggleRead(book);
+      });
+
       el.detailFavBtn.addEventListener('click', () => {
         if (!state.activeDetailId) return;
         const book = findBookById(state.activeDetailId);
@@ -3275,6 +3702,12 @@
       });
 
       el.favModalBody.addEventListener('click', (ev) => {
+        const readBtn = ev.target.closest('[data-fav-read-id]');
+        if (readBtn) {
+          const book = findBookById(readBtn.getAttribute('data-fav-read-id'));
+          if (book) toggleRead(book);
+          return;
+        }
         const btn = ev.target.closest('[data-remove-fav]');
         if (!btn) return;
         const id = btn.getAttribute('data-remove-fav');
@@ -3318,24 +3751,197 @@
         }
       });
 
-      // --- Personalized Recommendations View ---
+      // --- Personalized Recommendations & Read Books Views ---
       function switchMainTab(tab) {
         state.activeMainTab = tab;
+        const isSearch = tab === 'search';
         const isRec = tab === 'rec';
+        const isRead = tab === 'read';
+
+        el.mainTabSearch.classList.toggle('active', isSearch);
+        el.mainTabSearch.setAttribute('aria-pressed', String(isSearch));
         el.mainTabRec.classList.toggle('active', isRec);
         el.mainTabRec.setAttribute('aria-pressed', String(isRec));
-        el.mainTabSearch.classList.toggle('active', !isRec);
-        el.mainTabSearch.setAttribute('aria-pressed', String(!isRec));
+        el.mainTabRead.classList.toggle('active', isRead);
+        el.mainTabRead.setAttribute('aria-pressed', String(isRead));
+
+        el.searchView.classList.toggle('hidden', !isSearch);
         el.recView.classList.toggle('hidden', !isRec);
-        el.searchView.classList.toggle('hidden', isRec);
-        if (isRec) {
-          renderRecommendations();
+        el.readView.classList.toggle('hidden', !isRead);
+
+        if (isRec) renderRecommendations();
+        if (isRead) renderReadView();
+      }
+
+      function getVisibleRecs() {
+        const readKeys = getReadTitleKeySet();
+        return state.currentRecs.filter((b) => {
+          if (state.readBooks[b.id]) return false;
+          const k = normalizeTitleKey(b.rawTitle || b.title);
+          if (k && readKeys.has(k)) return false;
+          if (isDislikedTitle(b.rawTitle || b.title)) return false;
+          return true;
+        });
+      }
+
+      function weightedSampleBooks(pool, count) {
+        const candidates = pool.slice();
+        const picked = [];
+        const pickedKeys = new Set();
+
+        while (picked.length < count && candidates.length > 0) {
+          let totalWeight = 0;
+          const weights = new Array(candidates.length);
+          for (let i = 0; i < candidates.length; i++) {
+            const w = Math.pow((candidates[i].loans || 0) + 1, 0.85);
+            weights[i] = w;
+            totalWeight += w;
+          }
+          let r = Math.random() * totalWeight;
+          let chosenIdx = 0;
+          for (let i = 0; i < weights.length; i++) {
+            r -= weights[i];
+            if (r <= 0) {
+              chosenIdx = i;
+              break;
+            }
+          }
+          const book = candidates.splice(chosenIdx, 1)[0];
+          const key = normalizeTitleKey(book.rawTitle || book.title);
+          if (key && pickedKeys.has(key)) continue;
+          if (key) pickedKeys.add(key);
+          picked.push(book);
         }
+        return picked;
+      }
+
+      function refreshRecommendationsForTopic(topicKey) {
+        if (!state.books || state.books.length === 0 || state.isSample) {
+          showToast('실제 장서 데이터를 불러온 후 다시 시도해 주세요.', 'error');
+          return;
+        }
+        const readKeys = getReadTitleKeySet();
+        const topicsToRefresh = topicKey === 'ALL'
+          ? REC_TOPICS.filter((t) => t.key !== 'ALL').map((t) => t.key)
+          : [topicKey];
+
+        const prevKeysByTopic = {};
+        state.currentRecs.forEach((b) => {
+          if (!prevKeysByTopic[b.recTopic]) prevKeysByTopic[b.recTopic] = new Set();
+          prevKeysByTopic[b.recTopic].add(normalizeTitleKey(b.rawTitle || b.title));
+        });
+
+        const newItemsByTopic = {};
+        let totalPicked = 0;
+
+        topicsToRefresh.forEach((tk) => {
+          const rule = REC_REFRESH_RULES[tk];
+          if (!rule) return;
+          const prevKeys = prevKeysByTopic[tk] || new Set();
+
+          const freshPool = [];
+          const fallbackPool = [];
+          const seenFresh = new Set();
+          const seenFallback = new Set();
+
+          for (let i = 0; i < state.books.length; i++) {
+            const b = state.books[i];
+            if (rule.kdcOnly && !rule.kdcOnly.includes(b.kdc)) continue;
+            const rawT = b.rawTitle || b.title;
+            const tKey = normalizeTitleKey(rawT);
+            if (!tKey) continue;
+            if (state.readBooks[b.id] || readKeys.has(tKey)) continue;
+            if (isDislikedTitle(rawT)) continue;
+
+            const blob = (rawT + ' ' + (b.author || '')).toLowerCase();
+            let excluded = false;
+            for (let e = 0; e < ADULT_EXCLUDE_KW.length; e++) {
+              if (blob.includes(ADULT_EXCLUDE_KW[e])) { excluded = true; break; }
+            }
+            if (excluded) continue;
+            if (rule.extraExclude) {
+              for (let e = 0; e < rule.extraExclude.length; e++) {
+                if (blob.includes(rule.extraExclude[e])) { excluded = true; break; }
+              }
+              if (excluded) continue;
+            }
+
+            let matchedKw = '';
+            for (let k = 0; k < rule.kw.length; k++) {
+              if (blob.includes(rule.kw[k])) { matchedKw = rule.kw[k]; break; }
+            }
+            if (!matchedKw) continue;
+
+            if (!prevKeys.has(tKey)) {
+              if (!seenFresh.has(tKey)) {
+                seenFresh.add(tKey);
+                freshPool.push({ book: b, kw: matchedKw });
+              }
+            } else {
+              if (!seenFallback.has(tKey)) {
+                seenFallback.add(tKey);
+                fallbackPool.push({ book: b, kw: matchedKw });
+              }
+            }
+          }
+
+          const targetCount = topicKey === 'ALL' ? rule.count : Math.max(rule.count, 8);
+          let chosen = weightedSampleBooks(freshPool.map((x) => Object.assign({}, x.book, { _kw: x.kw })), targetCount);
+          if (chosen.length < targetCount && fallbackPool.length > 0) {
+            const need = targetCount - chosen.length;
+            const extra = weightedSampleBooks(fallbackPool.map((x) => Object.assign({}, x.book, { _kw: x.kw })), need);
+            chosen = chosen.concat(extra);
+          }
+
+          newItemsByTopic[tk] = chosen.map((b) => {
+            const copy = Object.assign({}, b);
+            const kwLabel = b._kw ? b._kw.trim() : (REC_TOPIC_LABEL[tk] || tk);
+            delete copy._kw;
+            copy.recTopic = tk;
+            copy.recReason = b.loans > 0
+              ? `물빛서원 누적 대출 ${b.loans.toLocaleString('ko-KR')}회 · '${kwLabel}' 키워드 매칭 재추천 도서`
+              : `'${kwLabel}' 키워드 매칭 물빛서원 소장 도서`;
+            return copy;
+          });
+          totalPicked += newItemsByTopic[tk].length;
+        });
+
+        if (topicKey === 'ALL') {
+          const ordered = [];
+          REC_TOPICS.forEach((t) => {
+            if (t.key !== 'ALL' && newItemsByTopic[t.key]) {
+              ordered.push(...newItemsByTopic[t.key]);
+            }
+          });
+          state.currentRecs = ordered;
+        } else {
+          const replaced = [];
+          let inserted = false;
+          state.currentRecs.forEach((b) => {
+            if (b.recTopic === topicKey) {
+              if (!inserted && newItemsByTopic[topicKey]) {
+                replaced.push(...newItemsByTopic[topicKey]);
+                inserted = true;
+              }
+            } else {
+              replaced.push(b);
+            }
+          });
+          if (!inserted && newItemsByTopic[topicKey]) {
+            replaced.push(...newItemsByTopic[topicKey]);
+          }
+          state.currentRecs = replaced;
+        }
+
+        renderRecommendations();
+        const topicName = topicKey === 'ALL' ? '전체 추천' : (REC_TOPIC_LABEL[topicKey] || topicKey);
+        showToast(`${topicName} 도서를 새로운 ${totalPicked}권으로 교체했습니다.`, 'success');
       }
 
       function renderRecommendations() {
-        const counts = { ALL: REC_BOOKS.length };
-        REC_BOOKS.forEach((b) => { counts[b.recTopic] = (counts[b.recTopic] || 0) + 1; });
+        const visibleAll = getVisibleRecs();
+        const counts = { ALL: visibleAll.length };
+        visibleAll.forEach((b) => { counts[b.recTopic] = (counts[b.recTopic] || 0) + 1; });
 
         el.recTopicPills.innerHTML = REC_TOPICS.map((t) => {
           const active = state.recTopic === t.key;
@@ -3348,10 +3954,23 @@
         }).join('');
 
         const shown = state.recTopic === 'ALL'
-          ? REC_BOOKS
-          : REC_BOOKS.filter((b) => b.recTopic === state.recTopic);
+          ? visibleAll
+          : visibleAll.filter((b) => b.recTopic === state.recTopic);
 
-        el.tabRecBadge.textContent = REC_BOOKS.length + '권';
+        el.tabRecBadge.textContent = visibleAll.length + '권';
+        if (shown.length === 0) {
+          el.recGrid.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <h3>표시할 추천 도서가 없습니다</h3>
+              <p>선택한 주제의 도서가 모두 읽음 처리되었거나 제외되었습니다. '추천 새로고침'을 눌러 새 도서를 받아보세요.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="emptyRefreshRecBtn">추천 새로고침</button>
+            </div>
+          `;
+          const eb = document.getElementById('emptyRefreshRecBtn');
+          if (eb) eb.addEventListener('click', () => refreshRecommendationsForTopic(state.recTopic));
+          return;
+        }
+
         el.recGrid.innerHTML = shown.map((b) => {
           const cat = KDC_MAP[b.kdc] || KDC_MAP['미분류'];
           const faved = isFav(b.id);
@@ -3366,9 +3985,12 @@
                   <span class="topic-tag">${escapeHtml(topicLabel)}</span>
                   ${b.loans > 0 ? `<span class="loan-chip">대출 ${b.loans.toLocaleString('ko-KR')}회</span>` : ''}
                 </div>
-                <button type="button" class="fav-btn ${faved ? 'active' : ''}" data-fav-id="${escapeHtml(b.id)}" aria-label="${faved ? '읽고 싶은 책 해제' : '읽고 싶은 책 담기'}">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="${faved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
+                <div class="card-header-actions">
+                  <button type="button" class="read-btn" data-read-id="${escapeHtml(b.id)}" aria-label="읽음 표시">읽음</button>
+                  <button type="button" class="fav-btn ${faved ? 'active' : ''}" data-fav-id="${escapeHtml(b.id)}" aria-label="${faved ? '읽고 싶은 책 해제' : '읽고 싶은 책 담기'}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="${faved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
               </div>
               <div>
                 <h3 class="book-title">${escapeHtml(b.title)}</h3>
@@ -3394,8 +4016,85 @@
         }).join('');
       }
 
+      function renderReadView() {
+        // Deduplicate by normalized title so multiple editions/volumes display cleanly
+        const byKey = new Map();
+        Object.values(state.readBooks).forEach((b) => {
+          const key = normalizeTitleKey(b.rawTitle || b.title) || b.id;
+          if (!byKey.has(key) || (b.loans || 0) > (byKey.get(key).loans || 0)) {
+            byKey.set(key, b);
+          }
+        });
+        const items = Array.from(byKey.values()).sort((a, b) => (a.title || '').localeCompare(b.title || '', 'ko'));
+        el.clearReadBtn.disabled = items.length === 0;
+
+        if (items.length === 0) {
+          el.readGrid.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <h3>읽음으로 표시된 책이 없습니다</h3>
+              <p>도서 카드나 상세 화면의 '읽음' 버튼을 누르면 추천에서 자동으로 제외되고 이곳에서 관리할 수 있습니다.</p>
+            </div>
+          `;
+          return;
+        }
+
+        el.readGrid.innerHTML = items.map((b) => {
+          const cat = KDC_MAP[b.kdc] || KDC_MAP['미분류'];
+          const isFallback = String(b.id || '').startsWith('default_read:');
+          return `
+            <article class="book-card" style="--spine-color:${cat.color};" data-book-id="${escapeHtml(b.id)}" tabindex="0" role="button" aria-label="${escapeHtml(b.title)} 상세 보기">
+              <div class="book-card-top">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:4px;">
+                  <span class="kdc-badge" style="background:${cat.bg}; color:${cat.color};">
+                    ${escapeHtml(b.kdc === '미분류' ? '미분류' : b.kdc + ' ' + cat.name)}
+                  </span>
+                  ${b.isDefaultExcluded ? '<span class="topic-tag">기본 제외</span>' : '<span class="read-chip">직접 표시</span>'}
+                </div>
+                <button type="button" class="read-btn active" data-read-id="${escapeHtml(b.id)}" aria-label="읽음 해제">✓ 읽음 해제</button>
+              </div>
+              <div>
+                <h3 class="book-title">${escapeHtml(b.title)}</h3>
+                <p class="book-author">${escapeHtml(b.author || '저자 미상')}</p>
+              </div>
+              <div class="book-meta">
+                ${isFallback ? '<span>장서 미검색 · 추천 제외용 등록</span>' : `
+                  <span><strong>출판사</strong> ${escapeHtml(b.publisher || '-')}</span>
+                  <span><strong>발행</strong> ${escapeHtml(b.year || '-')}</span>
+                  ${b.loans > 0 ? `<span><strong>대출</strong> ${b.loans.toLocaleString('ko-KR')}회</span>` : ''}
+                `}
+              </div>
+              <div class="card-actions-row">
+                <span style="font-size:0.74rem; color:var(--text-muted);">상세 보기</span>
+                <a class="loan-check-link" href="${escapeHtml(buildMulbitSearchUrl(b))}" target="_blank" rel="noopener noreferrer" data-loan-id="${escapeHtml(b.id)}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  실시간 대출 확인
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
       el.mainTabSearch.addEventListener('click', () => switchMainTab('search'));
       el.mainTabRec.addEventListener('click', () => switchMainTab('rec'));
+      el.mainTabRead.addEventListener('click', () => switchMainTab('read'));
+      el.refreshRecBtn.addEventListener('click', () => refreshRecommendationsForTopic(state.recTopic));
+      el.restoreDefaultReadBtn.addEventListener('click', () => {
+        seedDefaultReadBooks(true);
+        renderReadView();
+        renderRecommendations();
+        applyFiltersAndRender(false);
+      });
+      el.clearReadBtn.addEventListener('click', () => {
+        if (Object.keys(state.readBooks).length === 0) return;
+        state.readBooks = {};
+        saveReadBooks();
+        updateReadCounts();
+        renderReadView();
+        renderRecommendations();
+        applyFiltersAndRender(false);
+        showToast('읽은 책 목록을 모두 해제했습니다.');
+      });
       el.recTopicPills.addEventListener('click', (ev) => {
         const pill = ev.target.closest('[data-rec-topic]');
         if (!pill) return;
@@ -3406,8 +4105,13 @@
         const loanLink = ev.target.closest('[data-loan-id]');
         if (loanLink) {
           ev.stopPropagation();
-          const book = findBookById(loanLink.getAttribute('data-loan-id'));
-          notifyLoanSearchCopy(book);
+          return;
+        }
+        const readBtn = ev.target.closest('[data-read-id]');
+        if (readBtn) {
+          ev.stopPropagation();
+          const book = findBookById(readBtn.getAttribute('data-read-id'));
+          if (book) toggleRead(book);
           return;
         }
         const favBtn = ev.target.closest('[data-fav-id]');
@@ -3415,6 +4119,24 @@
           ev.stopPropagation();
           const book = findBookById(favBtn.getAttribute('data-fav-id'));
           if (book) toggleFav(book);
+          return;
+        }
+        const item = ev.target.closest('[data-book-id]');
+        if (item) {
+          openBookDetail(item.getAttribute('data-book-id'));
+        }
+      });
+      el.readGrid.addEventListener('click', (ev) => {
+        const loanLink = ev.target.closest('[data-loan-id]');
+        if (loanLink) {
+          ev.stopPropagation();
+          return;
+        }
+        const readBtn = ev.target.closest('[data-read-id]');
+        if (readBtn) {
+          ev.stopPropagation();
+          const book = findBookById(readBtn.getAttribute('data-read-id'));
+          if (book) toggleRead(book);
           return;
         }
         const item = ev.target.closest('[data-book-id]');
@@ -3462,8 +4184,11 @@
           state.encodingUsed = '물리 권수 65,803권 · 누적 대출 379,597회';
           state.sort = 'loans_desc';
           el.sortSelect.value = 'loans_desc';
+          seedDefaultReadBooks(false);
+          updateReadCounts();
           updateModeBanner();
           applyFiltersAndRender(true);
+          renderRecommendations();
         } catch (err) {
           console.error('Embedded load failed:', err);
           loadSampleData();
@@ -3473,6 +4198,8 @@
 
       // --- Init ---
       loadFavorites();
+      loadReadBooks();
+      updateReadCounts();
       renderRecommendations();
       loadEmbeddedCollection();
     })();
